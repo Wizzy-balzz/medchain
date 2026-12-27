@@ -1,22 +1,14 @@
 {
-  "name": "medchain-pd",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "medchain",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Patient-centric secure medical record management",
+  "workspaces": ["apps/*", "services/api"],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev:web": "npm run dev --workspace @medchain/web",
+    "dev:api": "npm run dev --workspace @medchain/api",
+    "build:web": "npm run build --workspace @medchain/web",
+    "typecheck": "npm run typecheck --workspace @medchain/api && npm run typecheck --workspace @medchain/web"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "devDependencies": {
-    "@nomicfoundation/hardhat-ignition": "^3.1.7",
-    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
-    "@types/node": "^22.20.0",
-    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
-    "hardhat": "^3.9.0",
-    "typescript": "~6.0.3",
-    "viem": "^2.54.1"
-  }
+  "engines": { "node": ">=22" }
 }

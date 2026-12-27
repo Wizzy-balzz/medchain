@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: medchain-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-medchain}
+      POSTGRES_USER: ${POSTGRES_USER:-medchain}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - medchain-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medchain} -d ${POSTGRES_DB:-medchain}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  ipfs:
+    image: ipfs/kubo:v0.32.1
+    container_name: medchain-ipfs
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4001:4001"
+      - "127.0.0.1:5001:5001"
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - medchain-ipfs-data:/data/ipfs
+      - medchain-ipfs-staging:/export
+volumes:
+  medchain-postgres-data:
+  medchain-ipfs-data:
+  medchain-ipfs-staging:
